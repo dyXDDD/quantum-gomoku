@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#242257">
+  <title>量子五子棋 · Quantum Gomoku</title>
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="preload" href="assets/twilight.png" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="night" aria-hidden="true"></div>
+  <div id="petals" aria-hidden="true"></div>
+  <main>
+    <header>
+      <div class="brand">
+        <img alt="" src="assets/orbit.svg">
+        <div><h1 data-t="title"></h1><div class="subtitle" id="subtitle">QUANTUM GOMOKU</div></div>
+      </div>
+      <nav>
+        <button class="square bevel" id="sound"></button>
+        <button class="bevel" id="how" data-label="rules"><i data-icon="book"></i><span data-t="rules"></span></button>
+        <div class="languages">
+          <button class="bevel" id="language" aria-haspopup="true" aria-expanded="false"><i data-icon="world"></i><span id="langName"></span><i data-icon="down"></i></button>
+          <div id="menu" class="popup" hidden>
+            <button lang="zh-CN" data-lang="zh">简体中文</button>
+            <button lang="en" data-lang="en">English</button>
+            <button lang="ja" data-lang="ja">日本語</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <section class="play">
+      <div id="boardFrame">
+        <div class="wood">
+          <div id="grid"></div>
+          <div id="points" role="group" data-label="board"></div>
+          <div id="flash"></div>
+        </div>
+        <div id="notice" role="status" hidden></div>
+      </div>
+      <aside class="panel">
+        <div class="mode">
+          <div class="segment">
+            <button id="duo"><i data-icon="users"></i><span data-t="duo"></span></button>
+            <button id="solo"><i data-icon="bot"></i><span data-t="solo"></span></button>
+          </div>
+          <button id="settings" class="square" data-label="settings"><i data-icon="gear"></i></button>
+        </div>
+        <div id="players">
+          <div class="player" id="p1">
+            <div class="cat" id="blackCat"></div>
+            <div class="name"><span class="dot black"></span><span id="blackName"></span></div>
+            <div class="gems" id="gems1"></div>
+          </div>
+          <div class="versus"><span>VS</span></div>
+          <div class="player" id="p2">
+            <div class="cat" id="whiteCat"></div>
+            <div class="name"><span class="dot white"></span><span id="whiteName"></span></div>
+            <div class="gems" id="gems2"></div>
+          </div>
+        </div>
+        <div class="divider"><span></span></div>
+        <div class="status" aria-live="polite">
+          <h2 id="turn"></h2>
+          <span id="move"></span>
+        </div>
+        <div id="playControls">
+          <div class="caption"><span id="choiceLabel"></span><button id="probHint"><span data-t="chance"></span><i data-icon="info"></i></button></div>
+          <div class="options"><button id="strong"></button><button id="weak"></button></div>
+          <div class="actions" id="actions"></div>
+        </div>
+        <div id="result" hidden></div>
+        <div class="tools">
+          <button id="undo"><i data-icon="undo"></i><span data-t="undo"></span></button>
+          <button id="history"><i data-icon="replay"></i><span data-t="replay"></span></button>
+          <button id="analysis"><i data-icon="chart"></i><span data-t="analysis"></span></button>
+          <button id="reset"><i data-icon="restart"></i><span data-t="reset"></span></button>
+        </div>
+      </aside>
+    </section>
+    <footer><span data-t="credit"></span> <a href="https://www.youtube.com/watch?v=mitAxA3f4U4" target="_blank" rel="noopener noreferrer">QuizKnock <i data-icon="external"></i></a><b>·</b><span data-t="unofficial"></span></footer>
+  </main>
+  <dialog id="modal" class="panel">
+    <div class="modalHead"><h2 id="modalTitle"></h2><button class="square" id="close" data-label="close"><i data-icon="close"></i></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
